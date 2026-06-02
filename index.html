@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>清远旅游 · 珠三角后花园</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; color:#1B4332; background:#F8FBF8; line-height:1.8; }
+/* Hero */
+.hero { background:linear-gradient(135deg, #1B4332 0%, #2D6A4F 40%, #52B788 100%); color:#fff; text-align:center; padding:120px 20px 80px; position:relative; overflow:hidden; }
+.hero::before { content:''; position:absolute; bottom:0; left:0; right:0; height:200px; background:linear-gradient(to top, #1B4332 0%, transparent 100%); opacity:0.3; }
+.hero h1 { font-size:56px; font-weight:900; letter-spacing:8px; position:relative; }
+.hero .sub { font-size:22px; color:#D4A84B; margin-top:12px; letter-spacing:4px; position:relative; }
+.hero .desc { font-size:16px; color:#B7E4C7; margin-top:16px; position:relative; }
+/* Stats */
+.stats { display:flex; justify-content:center; gap:24px; margin:-40px auto 0; max-width:1100px; padding:0 20px; position:relative; flex-wrap:wrap; }
+.stat-card { background:#fff; border-radius:16px; padding:28px 36px; text-align:center; box-shadow:0 4px 24px rgba(0,0,0,0.06); min-width:180px; }
+.stat-card .num { font-size:42px; font-weight:900; color:#2D6A4F; }
+.stat-card .label { font-size:14px; color:#6B9080; margin-top:4px; }
+/* Section */
+.section { max-width:1100px; margin:60px auto; padding:0 20px; }
+.section h2 { font-size:32px; color:#2D6A4F; margin-bottom:8px; padding-bottom:12px; border-bottom:3px solid #52B788; display:inline-block; }
+.section .intro { color:#6B9080; margin-bottom:32px; font-size:16px; }
+/* Cards */
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); gap:24px; }
+.card { background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 2px 16px rgba(0,0,0,0.05); transition:transform 0.2s, box-shadow 0.2s; }
+.card:hover { transform:translateY(-4px); box-shadow:0 8px 32px rgba(0,0,0,0.1); }
+.card-img { height:200px; display:flex; align-items:center; justify-content:center; font-size:72px; color:#fff; }
+.card-body { padding:24px; }
+.card-body h3 { font-size:22px; margin-bottom:8px; }
+.card-body .badge { display:inline-block; padding:2px 12px; border-radius:20px; font-size:12px; font-weight:bold; margin-right:8px; }
+.badge-5a { background:#D4A84B; color:#fff; }
+.badge-4a { background:#52B788; color:#fff; }
+.card-body .loc { color:#6B9080; font-size:14px; margin:8px 0; }
+.card-body ul { list-style:none; padding:0; }
+.card-body ul li { padding:6px 0; font-size:15px; border-bottom:1px solid #F0F7F0; }
+.card-body ul li::before { content:'● '; color:#52B788; font-size:10px; }
+.card-body .price { display:inline-block; background:#F0F7F0; color:#2D6A4F; padding:4px 14px; border-radius:20px; font-size:13px; margin-top:12px; }
+/* Routes */
+.route { background:#fff; border-radius:16px; padding:28px 32px; margin:16px 0; border-left:5px solid #2D6A4F; }
+.route h3 { font-size:22px; color:#2D6A4F; }
+.route p { color:#6B9080; margin-top:4px; }
+.route .tag { display:inline-block; background:#52B788; color:#fff; padding:2px 14px; border-radius:20px; font-size:13px; margin-top:8px; }
+/* Food */
+.food-grid { display:flex; gap:16px; flex-wrap:wrap; }
+.food-item { background:#fff; border-radius:12px; padding:20px 28px; text-align:center; flex:1; min-width:160px; box-shadow:0 2px 12px rgba(0,0,0,0.04); }
+.food-item .icon { font-size:36px; }
+.food-item .name { font-size:18px; font-weight:bold; color:#1B4332; margin-top:8px; }
+.food-item .detail { font-size:13px; color:#6B9080; margin-top:4px; }
+/* Tips */
+.tips { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:16px; }
+.tip { background:#F0F7F0; border-radius:12px; padding:20px; font-size:15px; }
+.tip .icon { font-size:24px; margin-right:8px; }
+/* Footer */
+footer { background:#1B4332; color:#B7E4C7; text-align:center; padding:60px 20px 40px; margin-top:80px; }
+footer h2 { color:#fff; font-size:28px; }
+footer p { margin-top:8px; }
+/* Nav */
+nav { position:fixed; top:0; width:100%; background:rgba(27,67,50,0.95); backdrop-filter:blur(12px); z-index:100; padding:12px 20px; display:flex; gap:20px; justify-content:center; flex-wrap:wrap; }
+nav a { color:#B7E4C7; text-decoration:none; font-size:15px; padding:6px 14px; border-radius:20px; transition:all 0.2s; }
+nav a:hover { background:#52B788; color:#fff; }
+@media (max-width:768px) {
+  .hero h1 { font-size:36px; letter-spacing:4px; }
+  .hero .sub { font-size:18px; }
+  .stats { margin-top:20px; }
+  .stat-card { min-width:140px; padding:20px; }
+  .stat-card .num { font-size:32px; }
+  .grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home">首页</a>
+  <a href="#attractions">核心景点</a>
+  <a href="#relax">温泉休闲</a>
+  <a href="#nature">自然奇观</a>
+  <a href="#food">美食</a>
+  <a href="#routes">路线</a>
+</nav>
+
+<section id="home" class="hero">
+  <h1>清 远 旅 游</h1>
+  <p class="sub">珠三角后花园</p>
+  <p class="desc">中国漂流之乡 · 中国温泉之城 · 中国奇洞之乡</p>
+</section>
+
+<div class="stats">
+  <div class="stat-card"><div class="num">1</div><div class="label">5A级景区</div></div>
+  <div class="stat-card"><div class="num">19</div><div class="label">4A级景区</div></div>
+  <div class="stat-card"><div class="num">1.9万</div><div class="label">平方公里</div></div>
+  <div class="stat-card"><div class="num">400万+</div><div class="label">年接待游客</div></div>
+</div>
+
+<section id="attractions" class="section">
+  <h2>核心景点</h2>
+  <p class="intro">清远地处广东中北部，北江中下游，山川秀美，江河纵横，拥有丰富的喀斯特地貌、温泉资源和少数民族文化。</p>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-img" style="background:linear-gradient(135deg, #2D6A4F, #52B788);">🏔</div>
+      <div class="card-body">
+        <h3>连州地下河 <span class="badge badge-5a">5A</span></h3>
+        <p class="loc">连州市东陂镇大洞村</p>
+        <ul>
+          <li>华南唯一巨型地下溶洞暗河，全长1.5公里</li>
+          <li>四季恒温18°C，洞中有洞、洞中有河</li>
+          <li>"中国洞河奇观"——乘船探秘地下银河</li>
+          <li>千奇百怪钟乳石，灯光下美轮美奂</li>
+        </ul>
+        <span class="price">¥100 · 建议2小时</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img" style="background:linear-gradient(135deg, #D4A84B, #E6C86E);">🌊</div>
+      <div class="card-body">
+        <h3>古龙峡 <span class="badge badge-4a">4A</span></h3>
+        <p class="loc">清远市清新区太和镇</p>
+        <ul>
+          <li>12项世界纪录！漂流赛道全长6063米，落差378米</li>
+          <li>云天玻霸——悬空玻璃大峡谷</li>
+          <li>万丈崖瀑布群 + 网红河谷免费打卡</li>
+          <li>"浪尖上的过山车"</li>
+        </ul>
+        <span class="price">¥220 · 建议3-4小时</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img" style="background:linear-gradient(135deg, #52B788, #74C69D);">🎢</div>
+      <div class="card-body">
+        <h3>黄腾峡 <span class="badge badge-4a">4A</span></h3>
+        <p class="loc">清远市清城区</p>
+        <ul>
+          <li>漂流全程4.8公里，大小落差130多处</li>
+          <li>天门悬廊——世界最长环形高空玻璃观景台</li>
+          <li>周长168米，离地500米！夜晚灯光秀绝美</li>
+          <li>高山滑车、高空缆车等项目</li>
+        </ul>
+        <span class="price">¥178起 · 建议3小时</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img" style="background:linear-gradient(135deg, #40916C, #74C69D);">⛰</div>
+      <div class="card-body">
+        <h3>英西峰林走廊 <span class="badge badge-4a">4A</span></h3>
+        <p class="loc">英德市黄花镇</p>
+        <ul>
+          <li>绵延20公里喀斯特峰丛，上千座石灰岩山峰</li>
+          <li>"广东小桂林"——骑行徒步胜地</li>
+          <li>洞天仙境："华南第一天坑"</li>
+          <li>峰林晓镇：热气球、荷花池</li>
+        </ul>
+        <span class="price">免费 · 建议1天</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img" style="background:linear-gradient(135deg, #1B4332, #2D6A4F);">🏘</div>
+      <div class="card-body">
+        <h3>千年瑶寨 / 南岗古排 <span class="badge badge-4a">4A</span></h3>
+        <p class="loc">连南瑶族自治县</p>
+        <ul>
+          <li>全国最大、最古老、最有特色的瑶寨</li>
+          <li>始建于宋代，保留368幢明清青砖瓦房</li>
+          <li>"盘王节""耍歌堂"国家级非遗</li>
+          <li>瑶族刺绣、长鼓舞等民俗体验</li>
+        </ul>
+        <span class="price">¥80 · 建议半天</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="relax" class="section">
+  <h2>温泉休闲 · 养生度假</h2>
+  <p class="intro">清远是中国温泉之城，拥有多个高品质温泉度假区。</p>
+  <div class="grid">
+    <div class="card">
+      <div class="card-img" style="background:linear-gradient(135deg, #52B788, #95D5B2);">♨</div>
+      <div class="card-body">
+        <h3>清新温矿泉 <span class="badge badge-4a">4A</span></h3>
+        <p class="loc">清远市清新区</p>
+        <ul><li>中国第一个4A级温泉度假区</li><li>融合山水诗意与温泉养生</li><li>水温42-65°C，富含多种矿物质</li></ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img" style="background:linear-gradient(135deg, #2D6A4F, #40916C);">🕌</div>
+      <div class="card-body">
+        <h3>宝晶宫 <span class="badge badge-4a">4A</span></h3>
+        <p class="loc">英德市</p>
+        <ul><li>溶洞全长1680米，内有"龙王宝殿"</li><li>天宫玻璃桥 + 蹦极 + 天鹅湖游船</li><li>集溶洞、湖泊、花海、茶园为一体</li></ul>
+      </div>
+    </div>
+  </div>
+  <p style="margin-top:16px;color:#6B9080;">更多推荐：新银盏温泉（广东十佳）· 森波拉（78个温泉浴池）· 聚龙湾（东南亚风情）</p>
+</section>
+
+<section id="nature" class="section">
+  <h2>高山奇观 · 岭南之巅</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-img" style="background:linear-gradient(135deg, #D4A84B, #E8C876);">🏔</div>
+      <div class="card-body">
+        <h3>金子山</h3>
+        <p class="loc">连山壮族瑶族自治县</p>
+        <ul><li>海拔1417米，广东第八高峰</li><li>80度陡峭"天梯步道"挑战极限</li><li>冬季雾凇云海，"岭南雪乡"</li></ul>
+        <span class="price">¥70</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img" style="background:linear-gradient(135deg, #2D6A4F, #52B788);">🏔</div>
+      <div class="card-body">
+        <h3>广东第一峰</h3>
+        <p class="loc">阳山县</p>
+        <ul><li>海拔1902米，广东最高峰</li><li>可观云海、赏冰雪</li><li>配套天泉温泉度假村</li></ul>
+        <span class="price">¥98</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="food" class="section">
+  <h2>清远美食 · 出行锦囊</h2>
+  <div class="food-grid">
+    <div class="food-item"><div class="icon">🐔</div><div class="name">清远鸡</div><div class="detail">广东名鸡之首<br>皮爽肉滑</div></div>
+    <div class="food-item"><div class="icon">🥣</div><div class="name">洲心大粥</div><div class="detail">传统客家美食<br>鲜美暖胃</div></div>
+    <div class="food-item"><div class="icon">🧈</div><div class="name">九龙豆腐</div><div class="detail">英德山泉水<br>豆腐滑嫩</div></div>
+    <div class="food-item"><div class="icon">🐟</div><div class="name">北江河鲜</div><div class="detail">新鲜河鱼<br>清蒸最甜</div></div>
+    <div class="food-item"><div class="icon">🥓</div><div class="name">连州腊味</div><div class="detail">地道粤北<br>腊肉腊肠</div></div>
+  </div>
+  <div class="tips" style="margin-top:32px;">
+    <div class="tip"><span class="icon">📅</span><b>最佳季节：</b>夏季漂流 5-9月 · 温泉 11-3月 · 溶洞全年</div>
+    <div class="tip"><span class="icon">🚗</span><b>交通：</b>景点分散，建议自驾或包车 · 高铁至清远站</div>
+    <div class="tip"><span class="icon">🏨</span><b>住宿：</b>古龙峡/温泉区周边民宿性价比高</div>
+    <div class="tip"><span class="icon">⚠</span><b>注意：</b>漂流备防水袋洞洞鞋 · 溶洞带薄外套 · 防晒防滑</div>
+  </div>
+</section>
+
+<section id="routes" class="section">
+  <h2>游玩路线推荐</h2>
+  <div class="route"><h3>经典一日游</h3><p>连州地下河（5A）+ 湟川三峡（4A）——上午探地下河，下午游船</p><span class="tag">推荐 AAAAA</span></div>
+  <div class="route" style="border-left-color:#52B788;"><h3>漂流探险一日游</h3><p>古龙峡（4A）+ 黄腾峡（4A）——刺激与美景兼得</p><span class="tag">推荐 AAAA+</span></div>
+  <div class="route" style="border-left-color:#D4A84B;"><h3>民族风情游</h3><p>千年瑶寨（4A）+ 广东瑶族博物馆——感受千年瑶族文化</p><span class="tag">推荐 AAAA</span></div>
+  <div class="route" style="border-left-color:#1B4332;"><h3>自然山水两日游</h3><p>英西峰林 + 洞天仙境 + 宝晶宫——骑行徒步，溶洞湖泊，温泉收尾</p><span class="tag">推荐 AAAAA</span></div>
+</section>
+
+<footer>
+  <h2>欢迎来清远</h2>
+  <p>山水清远 · 岭南福地</p>
+  <p style="margin-top:12px;">中国漂流之乡 · 中国温泉之城 · 中国奇洞之乡</p>
+</footer>
+
+</body>
+</html>
